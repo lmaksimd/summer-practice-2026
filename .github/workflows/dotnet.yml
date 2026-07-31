@@ -2,9 +2,9 @@ name: .NET CI
 
 on:
   push:
-    branches: [ "main", "task01" ]
+    branches: [ "main", "task*" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "task*" ]
 
 jobs:
   build:
@@ -16,8 +16,8 @@ jobs:
       with:
         dotnet-version: '9.0.x'
     - name: Restore dependencies
-      run: dotnet restore practice2026.sln
+      run: dotnet restore
     - name: Build
-      run: dotnet build practice2026.sln --no-restore
+      run: dotnet build --no-restore
     - name: Test
-      run: dotnet test practice2026.sln --no-build --verbosity normal
+      run: dotnet test --no-build --verbosity normal
